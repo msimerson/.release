@@ -33,9 +33,10 @@ update_major_version_tag()
     MAJOR=${PKG_VERSION%%.*}
     if ! git tag -l | grep -q "^v${MAJOR}$"; then return; fi
 
+    git fetch origin "$MAIN_BRANCH"
     git tag -d "v$MAJOR"
-    git tag "v$MAJOR"
-    git push --force origin v"$MAJOR"
+    git tag "v$MAJOR" "origin/$MAIN_BRANCH"
+    git push --force origin "v$MAJOR"
 }
 
 if command -v gh; then
