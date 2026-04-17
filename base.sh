@@ -36,7 +36,11 @@ get_main_branch()
     fi
 
     if [ -z "$(git branch -l $MAIN_BRANCH)" ]; then
-        # no local branch, probably new repo, try remote
+        # no local branch, probably new repo, try remote tracking ref (fast, no network)
+        MAIN_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's|refs/remotes/origin/||')
+    fi
+
+    if [ -z "$MAIN_BRANCH" ]; then
         MAIN_BRANCH=$(git remote show origin | grep 'HEAD branch' | awk '{print $NF}')
     fi
 

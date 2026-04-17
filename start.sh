@@ -111,8 +111,8 @@ changelog_add_release_template() {
     fi
 
     changelog_append_release_link
-    if   command -v open; then open "$CHANGELOG";
-    elif command -v xdg-open; then xdg-open "$CHANGELOG";
+    if   command -v open > /dev/null 2>&1; then open "$CHANGELOG";
+    elif command -v xdg-open > /dev/null 2>&1; then xdg-open "$CHANGELOG";
     fi
 
     echo
@@ -304,8 +304,7 @@ YMD=$(date "+%Y-%m-%d")
 # echo "Preparing $NEW_VERSION - $YMD"
 
 if branch_is_main; then
-    if [ -z "$(git status --porcelain)" ]; then
-        # working directory is clean, bring it up-to-date
+    if repo_is_clean; then
         git pull
     fi
     git checkout -b "release-${NEW_VERSION}"

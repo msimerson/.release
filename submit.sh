@@ -80,7 +80,7 @@ GIT_URL_NOTES=$(git log --pretty=format:"- [%h]($REPO_URL/commit/%h) %s" "$LAST_
 
 git push --set-upstream origin "$REL_BRANCH"
 
-if command -v gh; then
+if command -v gh > /dev/null; then
     gh pr create -d --title "Release v$PKG_VERSION" --body="$GIT_NOTES"
 
     if [ "$LAST_TAG" != "" ]; then

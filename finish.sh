@@ -39,8 +39,8 @@ update_major_version_tag()
     git push --force origin "v$MAJOR"
 }
 
-if command -v gh; then
-    PR_STATE=$(gh pr view "$CURRENT_BRANCH" | grep -i ^state: | awk '{ print $2 }')
+if command -v gh > /dev/null; then
+    PR_STATE=$(gh pr view "$CURRENT_BRANCH" --json state -q '.state')
     REL_IS_DRAFT=$(gh release view "v$PKG_VERSION" --json isDraft --jq '.isDraft') \
         || REL_IS_DRAFT=false
     if [ "$PR_STATE" != "MERGED" ]; then

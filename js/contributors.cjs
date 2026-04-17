@@ -9,7 +9,7 @@ const repoInfoRaw = child.spawnSync('gh', [
   '-q',
   '.nameWithOwner',
 ])
-if (repoInfoRaw.stderr.length) {
+if (repoInfoRaw.status !== 0) {
   console.error(repoInfoRaw.stderr.toString())
   process.exit(1)
 }
@@ -26,7 +26,7 @@ const contributorsRaw = child.spawnSync('gh', [
   'X-GitHub-Api-Version: 2022-11-28',
   `/repos/${repoInfo}/contributors`,
 ])
-if (contributorsRaw.stderr.length) {
+if (contributorsRaw.status !== 0) {
   console.error(contributorsRaw.stderr.toString())
   process.exit(1)
 }
@@ -54,7 +54,8 @@ const lines = []
 let row = ''
 let count = 0
 for (const contrib of contributors) {
-  row += `| <img height="80" src="${contrib.avatar_url}"><br><a href="${contrib.html_url}">${contrib.login}</a> (<a href="https://github.com/${repoInfo}/commits?author=${contrib.login}">${contrib.contributions}</a>) `
+  const avatarUrl = contrib.avatar_url.includes('?') ? `${contrib.avatar_url}&s=80` : `${contrib.avatar_url}?s=80`
+  row += `| <img height="80" src="${avatarUrl}"><br><a href="${contrib.html_url}">${contrib.login}</a> (<a href="https://github.com/${repoInfo}/commits?author=${contrib.login}">${contrib.contributions}</a>)`
   count++
   if (count % columnsWide === 0) {
     lines.push(row + '|')
