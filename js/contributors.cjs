@@ -54,8 +54,9 @@ const lines = []
 let row = ''
 let count = 0
 for (const contrib of contributors) {
-  const avatarUrl = contrib.avatar_url.includes('?') ? `${contrib.avatar_url}&s=80` : `${contrib.avatar_url}?s=80`
-  row += `| <img height="80" src="${avatarUrl}"><br><a href="${contrib.html_url}">${contrib.login}</a> (<a href="https://github.com/${repoInfo}/commits?author=${contrib.login}">${contrib.contributions}</a>)`
+  const avatarUrl = new URL(contrib.avatar_url)
+  avatarUrl.searchParams.set('s', '80')
+  row += `| <img height="80" src="${avatarUrl.href}"><br><a href="${contrib.html_url}">${contrib.login}</a> (<a href="https://github.com/${repoInfo}/commits?author=${contrib.login}">${contrib.contributions}</a>)`
   count++
   if (count % columnsWide === 0) {
     lines.push(row + '|')
