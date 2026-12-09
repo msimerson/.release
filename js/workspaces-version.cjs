@@ -1,8 +1,6 @@
 #!node
-// Lockstep workspaces: give every workspace the root package.json version, and
-// move exact pins on another workspace with it (npm version --workspaces does
-// not, and its lockfile update then fails to resolve the old pin). Prints the
-// package.json files it wrote.
+// Lockstep workspaces: give every workspace the root package.json version
+// move exact pins on another workspace with it (npm version --workspaces does not
 const fs = require('node:fs')
 const path = require('node:path')
 
