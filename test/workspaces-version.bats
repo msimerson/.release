@@ -30,3 +30,13 @@ p/b/package.json"
   run jq -c '[.dependencies, .devDependencies]' "$tmpdir/p/b/package.json"
   assert_output '[{"a":"2.0.0-1","x":"1.0.0"},{"a":"*"}]'
 }
+
+@test "workspaces-version --git-add stages each file, spaces and all" {
+  mkdir -p "$tmpdir/p/c d"
+  echo '{"name":"c","version":"2.0.0-0"}' > "$tmpdir/p/c d/package.json"
+  run bash -c "cd '$tmpdir' && git init -q && node '$BATS_TEST_DIRNAME/../js/workspaces-version.mjs' --git-add >/dev/null && git diff --cached --name-only"
+  [ "$status" -eq 0 ]
+  assert_output "p/a/package.json
+p/b/package.json
+p/c d/package.json"
+}

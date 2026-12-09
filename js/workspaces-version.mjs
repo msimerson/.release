@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Lockstep workspaces: give every workspace the root package.json version
 // move exact pins on another workspace with it (npm version --workspaces does not
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -21,3 +22,6 @@ for (const [i, pkg] of pkgs.entries()) {
   fs.writeFileSync(files[i], `${JSON.stringify(pkg, null, 2)}\n`)
   console.log(files[i])
 }
+
+// --git-add: stage them here, so no shell splits a path with a space
+if (process.argv.includes('--git-add')) execFileSync('git', ['add', '--', ...files], { stdio: 'inherit' })
