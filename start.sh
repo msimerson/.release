@@ -48,6 +48,11 @@ find_new_version() {
 
         npm --no-git-tag-version version "$_semver" > /dev/null
         git add package.json
+        if [ "$(node -e 'console.log(!!require("./package.json").workspaces)')" = "true" ]; then
+            node .release/js/workspaces-version.mjs --git-add > /dev/null
+            npm install --package-lock-only --no-audit --no-fund
+            git add package-lock.json
+        fi
         NEW_VERSION=$(node -e 'console.log(require("./package.json").version)')
     fi
 
