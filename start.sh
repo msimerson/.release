@@ -48,6 +48,12 @@ find_new_version() {
 
         npm --no-git-tag-version version "$_semver" > /dev/null
         git add package.json
+        if [ "$(node -e 'console.log(!!require("./package.json").workspaces)')" = "true" ]; then
+            # shellcheck disable=SC2046
+            git add $(node .release/js/workspaces-version.cjs)
+            npm install --package-lock-only --no-audit --no-fund
+            git add package-lock.json
+        fi
         NEW_VERSION=$(node -e 'console.log(require("./package.json").version)')
     fi
 
