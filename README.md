@@ -39,7 +39,8 @@ This will:
 
 - create a branch named release-N.N.N
 - bump the version number in package.json
-  - with npm workspaces, set every workspace to that version and move exact pins on a workspace with it
+  - with npm workspaces, set every workspace to that version
+  - move exact pins on a workspace with it
 - add a versioned entry to CHANGELOG with today's date
 - open CHANGELOG in your markdown editor (if `open` exists)
 
