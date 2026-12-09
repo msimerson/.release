@@ -1,8 +1,8 @@
-#!node
+#!/usr/bin/env node
 // Lockstep workspaces: give every workspace the root package.json version
 // move exact pins on another workspace with it (npm version --workspaces does not
-const fs = require('node:fs')
-const path = require('node:path')
+import fs from 'node:fs'
+import path from 'node:path'
 
 const root = JSON.parse(fs.readFileSync('package.json'))
 const dirs = fs.globSync(root.workspaces).filter((d) => fs.existsSync(path.join(d, 'package.json')))

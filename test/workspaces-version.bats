@@ -16,7 +16,7 @@ teardown() {
 }
 
 @test "workspaces-version sets every workspace to the root's version" {
-  run bash -c "cd '$tmpdir' && node '$BATS_TEST_DIRNAME/../js/workspaces-version.cjs'"
+  run bash -c "cd '$tmpdir' && node '$BATS_TEST_DIRNAME/../js/workspaces-version.mjs'"
   [ "$status" -eq 0 ]
   assert_output "p/a/package.json
 p/b/package.json"
@@ -26,7 +26,7 @@ p/b/package.json"
 }
 
 @test "workspaces-version moves exact pins on a workspace, and leaves ranges and other packages" {
-  run bash -c "cd '$tmpdir' && node '$BATS_TEST_DIRNAME/../js/workspaces-version.cjs'"
+  run bash -c "cd '$tmpdir' && node '$BATS_TEST_DIRNAME/../js/workspaces-version.mjs'"
   run jq -c '[.dependencies, .devDependencies]' "$tmpdir/p/b/package.json"
   assert_output '[{"a":"2.0.0-1","x":"1.0.0"},{"a":"*"}]'
 }
