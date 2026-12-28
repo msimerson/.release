@@ -106,9 +106,12 @@ changelog_add_release_template() {
     if grep -qE "^#* $NEW_VERSION|^#* \[$NEW_VERSION\]" "$CHANGELOG"; then
         echo "CHANGELOG entry for $NEW_VERSION exists"
     else
-		write_template
-		add_commit_messages
-		echo "" >> .release/new.txt
+        write_template
+        # hand-written entries already describe these commits
+        if ! changelog_has_unreleased; then
+            add_commit_messages
+            echo "" >> .release/new.txt
+        fi
 
         # insert contents of new.txt into CHANGELOG.md after marker
         sed -i '' -e "/## Unreleased$/r .release/new.txt" "$CHANGELOG"

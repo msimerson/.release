@@ -133,3 +133,31 @@ setup() {
   '
   assert_output --partial 'some random commit message'
 }
+
+changelog_with() {
+  printf '# Changelog\n\n### Unreleased\n\n%b### [1.0.0] - 2026-01-01\n\n- old entry\n\n[1.0.0]: https://example.com\n' "$1" > CHANGELOG.md
+}
+
+@test "changelog_has_unreleased returns 0 when Unreleased has entries" {
+  changelog_with '#### Fixed\n\n- fix: a bug\n\n'
+  run bash -c '. "$BASE_SH"; CHANGELOG=CHANGELOG.md changelog_has_unreleased'
+  [ "$status" -eq 0 ]
+}
+
+@test "changelog_has_unreleased returns 1 when Unreleased is empty" {
+  changelog_with ''
+  run bash -c '. "$BASE_SH"; CHANGELOG=CHANGELOG.md changelog_has_unreleased'
+  [ "$status" -eq 1 ]
+}
+
+@test "changelog_has_unreleased returns 1 when Unreleased has only headings" {
+  changelog_with '#### Added\n\n#### Fixed\n\n'
+  run bash -c '. "$BASE_SH"; CHANGELOG=CHANGELOG.md changelog_has_unreleased'
+  [ "$status" -eq 1 ]
+}
+
+@test "changelog_has_unreleased returns 1 when no release follows" {
+  printf '# Changelog\n\n### Unreleased\n\n[1.0.0]: https://example.com\n' > CHANGELOG.md
+  run bash -c '. "$BASE_SH"; CHANGELOG=CHANGELOG.md changelog_has_unreleased'
+  [ "$status" -eq 1 ]
+}

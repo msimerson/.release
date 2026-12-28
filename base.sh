@@ -101,6 +101,17 @@ file_has_changes()
     return 0      # has changes
 }
 
+changelog_has_unreleased()
+{
+    awk '
+        /^#+ Unreleased/ { unreleased = 1; next }
+        !unreleased { next }
+        /^#+ \[?v?[0-9]/ || /^\[[^]]+\]: / { exit }
+        /^[^#]/ && NF { found = 1; exit }
+        END { exit !found }
+    ' "$CHANGELOG"
+}
+
 add_commit_messages() {
 
     if [ -z "$(git tag)" ]; then
