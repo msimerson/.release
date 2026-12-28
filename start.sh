@@ -138,7 +138,9 @@ changelog_check_tag_urls() {
 
         if ! grep -Fq "$_ver_uri" "$CHANGELOG"; then
             if ! grep -Fq "[$_ver]:" "$CHANGELOG"; then
-                echo "$_ver_uri" >> "$CHANGELOG"
+                if ! tag_is_prerelease "$_tag"; then
+                    echo "$_ver_uri" >> "$CHANGELOG"
+                fi
             else
                 echo "INVALID URI in CHANGELOG"
                 grep -F "[$_ver]:" "$CHANGELOG"

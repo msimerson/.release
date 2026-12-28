@@ -101,6 +101,14 @@ file_has_changes()
     return 0      # has changes
 }
 
+tag_is_prerelease()
+{
+    case "$1" in
+        *-alpha*|*-beta*|*-rc*) return 0 ;;
+    esac
+    return 1
+}
+
 changelog_has_unreleased()
 {
     awk '

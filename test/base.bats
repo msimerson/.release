@@ -161,3 +161,14 @@ changelog_with() {
   run bash -c '. "$BASE_SH"; CHANGELOG=CHANGELOG.md changelog_has_unreleased'
   [ "$status" -eq 1 ]
 }
+
+@test "tag_is_prerelease matches alpha, beta and rc tags" {
+  for tag in v4.0.0-alpha.0 v1.0.0-beta v4.0.0-rc.1 haraka@4.0.0-alpha.10; do
+    run bash -c '. "$BASE_SH"; tag_is_prerelease "$1"' _ "$tag"
+    [ "$status" -eq 0 ]
+  done
+  for tag in v3.5.6 dev-2.6.2-4 v4; do
+    run bash -c '. "$BASE_SH"; tag_is_prerelease "$1"' _ "$tag"
+    [ "$status" -eq 1 ]
+  done
+}
